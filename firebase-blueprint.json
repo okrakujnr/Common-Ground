@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile data",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique user ID" },
+        "name": { "type": "string", "description": "Display name", "maxLength": 100 },
+        "username": { "type": "string", "description": "Unique handle", "maxLength": 50 },
+        "email": { "type": "string", "description": "User email address", "maxLength": 100 },
+        "avatar": { "type": "string", "description": "Avatar URL" },
+        "bio": { "type": "string", "description": "User bio text", "maxLength": 300 },
+        "relationshipStatus": { "type": "string", "description": "Relationship status" },
+        "friendCode": { "type": "string", "description": "Unique invite code", "maxLength": 20 },
+        "xp": { "type": "number", "description": "Experience points" },
+        "level": { "type": "number", "description": "Player level" },
+        "streak": { "type": "number", "description": "Daily streak count" }
+      },
+      "required": ["id", "name", "username"]
+    },
+    "GameSession": {
+      "title": "GameSession",
+      "description": "Interactive card game session state",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Session ID" },
+        "deckId": { "type": "string", "description": "Selected deck ID" },
+        "currentQuestionIndex": { "type": "number", "description": "Active question card index" },
+        "inPersonMode": { "type": "boolean", "description": "Whether session is played in person on one device or multi-device" },
+        "isFinished": { "type": "boolean", "description": "Game completion status" },
+        "hostId": { "type": "string", "description": "Session creator ID" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "deckId", "currentQuestionIndex", "hostId"]
+    },
+    "Friend": {
+      "title": "Friend",
+      "description": "User connection item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Friend user ID" },
+        "name": { "type": "string", "description": "Friend name" },
+        "username": { "type": "string", "description": "Friend handle" },
+        "avatar": { "type": "string", "description": "Friend avatar URL" },
+        "relationshipCategory": { "type": "string", "description": "Category e.g. Best Friends, Couples, Colleagues" },
+        "streakCount": { "type": "number", "description": "Chat streak in days" },
+        "bondScore": { "type": "number", "description": "Bond score percentage" },
+        "isBestFriend": { "type": "boolean" }
+      },
+      "required": ["id", "name"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Chat message entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Message ID" },
+        "senderId": { "type": "string", "description": "Sender user ID" },
+        "text": { "type": "string", "description": "Text content", "maxLength": 1000 },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "senderId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile collection"
+    },
+    "/users/{userId}/friends/{friendId}": {
+      "schema": { "$ref": "#/entities/Friend" },
+      "description": "User friends collection"
+    },
+    "/gameSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/GameSession" },
+      "description": "Game sessions collection"
+    },
+    "/gameSessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Session messages collection"
+    }
+  }
+}

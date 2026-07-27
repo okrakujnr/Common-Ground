@@ -1,0 +1,6 @@
+{
+  "name": "Common Ground",
+  "description": "Social relationship platform featuring multiplayer games, AI compatibility engine, chat, and shared memories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
